@@ -11,16 +11,28 @@
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }
   function pickVoice(){
-    const prefOrder = [v=>/en-US/i.test(v.lang) && /female|Samantha|Zira|Aria/i.test(v.name),
-                        v=>/en-US/i.test(v.lang), v=>/en-GB/i.test(v.lang), v=>/^en/i.test(v.lang)];
-    for(const test of prefOrder){ const found = voices.find(test); if (found) return found; }
-    return voices[0];
+    // Only ever consider real English voices - never fall back to a non-English
+    // voice (on some Windows/browser setups voices[0] can be a Vietnamese voice,
+    // which reads English text with the wrong phonetics and sounds badly robotic).
+    const englishVoices = voices.filter(v => /^en/i.test(v.lang));
+    if (!englishVoices.length) return null;
+    const prefOrder = [
+      // Modern neural/cloud voices sound far more human than classic desktop ones.
+      v => /natural|neural|online/i.test(v.name),
+      v => /Google US English|Google UK English/i.test(v.name),
+      v => /en-US/i.test(v.lang) && /female|Samantha|Zira|Aria|Jenny/i.test(v.name),
+      v => /en-US/i.test(v.lang),
+      v => /en-GB/i.test(v.lang),
+    ];
+    for (const test of prefOrder){ const found = englishVoices.find(test); if (found) return found; }
+    return englishVoices[0];
   }
   function speak(text, opts){
     opts = opts || {};
     if (!window.speechSynthesis) { alert('Trình duyệt của bạn không hỗ trợ phát âm. Hãy dùng Chrome/Edge mới nhất.'); return; }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
     const v = pickVoice();
     if (v) u.voice = v;
     u.rate = opts.rate || 0.92;
@@ -38,6 +50,7 @@
       if (i >= lines.length){ if (onDone) onDone(); return; }
       const line = lines[i++];
       const u = new SpeechSynthesisUtterance(typeof line === 'string' ? line : line.text);
+      u.lang = 'en-US';
       const v = pickVoice();
       if (v) u.voice = v;
       u.rate = opts.rate || 0.92;
