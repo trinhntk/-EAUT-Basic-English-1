@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing-task7.css">
 </head>
 <body data-unit-id="u09" data-total-sections="5">
 
@@ -191,7 +192,13 @@
       <span class="done-badge">Chưa hoàn thành</span>
     </div>
     <p class="section-desc">Chủ đề: Kể lại một kỷ niệm hoặc một ngày cuối tuần đáng nhớ.</p>
+
+    <h3 class="vocab-group-title">✏️ Phần 1 — Luyện đoạn văn ngắn</h3>
     <div id="writingArea"></div>
+
+    <h3 class="vocab-group-title" style="margin-top:34px;">📄 Phần 2 — Bài viết Task 7 (đề thi cuối kỳ)</h3>
+    <p class="section-desc">Chọn 1 trong 3 đề bên dưới, rồi hoàn thành lần lượt từng bước để viết một bài hoàn chỉnh khoảng 60–80 từ.</p>
+    <div id="writingTask7Area"></div>
   </div>
 </section>
 
@@ -217,6 +224,7 @@
   ];
 </script>
 <script src="../../assets/exercises.js"></script>
+<script src="../../assets/writing-task7.js"></script>
 <script src="../../assets/companion.js"></script>
 <script>
 (function(){
@@ -388,6 +396,46 @@
     sample: "Last month, I went to Ninh Binh with my classmates. First, we took a boat trip along the river and admired the mountains. Then, we visited an old temple and learned about its history. After that, we had a picnic near a rice field and took many photos together. We also tried some local food, which was delicious. Finally, we returned home in the evening, tired but happy. It was a memorable trip, and I will never forget that wonderful day with my friends.",
     sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL
   });
+
+  /* ---------------- WRITING TASK 7 ---------------- */
+  lcRenderWritingTask7Set(document.getElementById('writingTask7Area'), [
+    {
+      id:'9.1', genre:'blog', title:'Đề 9.1: Write a blog post about a famous person from your country\'s past',
+      prompt:'Write a blog post about a famous person from your country\'s past.',
+      questions:[
+        'Who was he/she, and when and where was he/she born?',
+        'What was his/her job?',
+        'What did he/she do, and why was he/she famous?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "My Busy Weekday\n\nI'm a university student, so my weekdays are always busy. I get up at six and have breakfast with my family. Then I take the bus to school. My classes start at seven thirty.\n\nIn the afternoon, I study in the library or play badminton with my friends. I get home at five thirty. In the evening, I have dinner, do my homework and watch TV. I go to bed at eleven. It's a long day, but I love it!",
+        notes:'Cần chú ý: có tiêu đề; chia đoạn theo ý; câu kết nêu cảm nghĩ; dùng simple present, then, so, but, contractions.' }
+    },
+    {
+      id:'9.2', genre:'social', title:'Đề 9.2: Write a social media post about your favorite teacher when you were a child',
+      prompt:'Write a social media post about your favorite teacher when you were a child.',
+      questions:[
+        'Who was your favorite teacher, and what subject did he/she teach?',
+        'What was he/she like?',
+        'Why did you like him/her?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Hi everyone! Let me tell you about my favorite musician. His name is Ed Sheeran and he is from England. He is a singer and a songwriter. He is friendly, funny and very talented. I love his songs because they are beautiful and easy to sing. My favorite song is \"Perfect\". I listen to it every day on my way to school. Who is your favorite musician?\n\n#music #EdSheeran",
+        notes:'Cần chú ý: câu mở chào người đọc; trả lời đủ các câu gợi ý; kết bằng câu hỏi và hashtag; dùng be, and, because.' }
+    },
+    {
+      id:'9.3', genre:'review', title:'Đề 9.3: Write an online review of a restaurant you visited last month',
+      prompt:'Write an online review of a restaurant you visited last month.',
+      questions:[
+        'Where was the restaurant, and who did you go with?',
+        'What did you order, and how was the food?',
+        'How was the service, and do you recommend it?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Green Leaf Café – Rating: 4/5\n\nGreen Leaf Café is on Tran Phu Street, next to the park. It's a small but beautiful café. There are lots of plants and there is a big window, so it's bright and quiet. There are some comfortable sofas upstairs. The coffee is delicious and cheap, but there isn't any parking for cars. I go there on weekends because it's a great place to study or meet friends. I really recommend it!",
+        notes:'Cần chú ý: có tên và điểm đánh giá; nêu cả ưu và nhược điểm; kết bằng lời khuyên; dùng there is/are, some/any, because.' }
+    }
+  ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
 })();
 </script>

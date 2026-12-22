@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing-task7.css">
 </head>
 <body data-unit-id="u02" data-total-sections="5">
 
@@ -181,6 +182,7 @@
     </div>
     <p class="section-desc">Dạng bài: sắp xếp các từ cho sẵn thành câu hỏi hoàn chỉnh.</p>
 
+    <h3 class="vocab-group-title">✏️ Phần 1 — Luyện câu</h3>
     <div class="guide-box">
       <h4>📝 Hướng dẫn cách làm</h4>
       <ol>
@@ -194,6 +196,10 @@
     </div>
 
     <div id="writingArea"></div>
+
+    <h3 class="vocab-group-title" style="margin-top:34px;">📄 Phần 2 — Bài viết Task 7 (đề thi cuối kỳ)</h3>
+    <p class="section-desc">Chọn 1 trong 3 đề bên dưới, rồi hoàn thành lần lượt từng bước để viết một bài hoàn chỉnh khoảng 60–80 từ.</p>
+    <div id="writingTask7Area"></div>
   </div>
 </section>
 
@@ -219,6 +225,7 @@
   ];
 </script>
 <script src="../../assets/exercises.js"></script>
+<script src="../../assets/writing-task7.js"></script>
 <script src="../../assets/companion.js"></script>
 <script>
 (function(){
@@ -400,6 +407,46 @@
     {words:['Is','your','father','a','doctor','or','an','engineer'], answer:'Is your father a doctor or an engineer'},
     {words:['Who','is','your','best','friend','in','this','class'], answer:'Who is your best friend in this class'},
     {words:['Is','your','favorite','singer','from','Korea','or','the','USA'], answer:'Is your favorite singer from Korea or the USA'},
+  ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
+
+  /* ---------------- WRITING TASK 7 ---------------- */
+  lcRenderWritingTask7Set(document.getElementById('writingTask7Area'), [
+    {
+      id:'2.1', genre:'social', title:'Đề 2.1: Write a social media post to talk about your favorite musician',
+      prompt:'Write a social media post to talk about your favorite musician.',
+      questions:[
+        'Who is your favorite musician?',
+        'What is he/she like?',
+        'What do you like about him/her?'
+      ],
+      sample:{ isExactMatch:true, text:
+        "Hi everyone! Let me tell you about my favorite musician. His name is Ed Sheeran and he is from England. He is a singer and a songwriter. He is friendly, funny and very talented. I love his songs because they are beautiful and easy to sing. My favorite song is \"Perfect\". I listen to it every day on my way to school. Who is your favorite musician?\n\n#music #EdSheeran",
+        notes:'Cần chú ý: câu mở chào người đọc; trả lời đủ các câu gợi ý; kết bằng câu hỏi và hashtag; dùng be, and, because.' }
+    },
+    {
+      id:'2.2', genre:'review', title:'Đề 2.2: Write an online review of your favorite music band',
+      prompt:'Write an online review of your favorite music band.',
+      questions:[
+        "What is the name of the band and where are they from?",
+        "Who are the members, and what language do they sing in?",
+        "What is their best song and why do you like it?"
+      ],
+      sample:{ isExactMatch:false, text:
+        "Green Leaf Café – Rating: 4/5\n\nGreen Leaf Café is on Tran Phu Street, next to the park. It's a small but beautiful café. There are lots of plants and there is a big window, so it's bright and quiet. There are some comfortable sofas upstairs. The coffee is delicious and cheap, but there isn't any parking for cars. I go there on weekends because it's a great place to study or meet friends. I really recommend it!",
+        notes:'Cần chú ý: có tên và điểm đánh giá; nêu cả ưu và nhược điểm; kết bằng lời khuyên; dùng there is/are, some/any, because.' }
+    },
+    {
+      id:'2.3', genre:'postcard', title:'Đề 2.3: Write a postcard to your friend from a music festival',
+      prompt:'Write a postcard to your friend from a music festival.',
+      questions:[
+        'Where is the festival and who are you with?',
+        'Which bands and singers are there, and where are they from?',
+        'What day and time is your favorite concert?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Dear Lan,\n\nGreetings from Da Lat! I'm here with my family for five days. The weather is cool and the city is beautiful. Yesterday we visited Xuan Huong Lake and took lots of photos. Today we are riding bikes around the flower gardens. I think the food here is great, especially the hot soy milk and grilled rice paper. The people are very friendly too. See you next week!\n\nLove,\nMai",
+        notes:'Cần chú ý: có lời chào đầu và cuối + tên; nêu ý kiến bằng I think.' }
+    }
   ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
 })();

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing-task7.css">
 </head>
 <body data-unit-id="u10" data-total-sections="5">
 
@@ -178,7 +179,13 @@
       <span class="done-badge">Chưa hoàn thành</span>
     </div>
     <p class="section-desc">Viết một đoạn văn ngắn (khoảng 80 từ) về tiểu sử của một người bạn ngưỡng mộ, dùng thì quá khứ đơn.</p>
+
+    <h3 class="vocab-group-title">✏️ Phần 1 — Luyện đoạn văn ngắn</h3>
     <div id="writingArea"></div>
+
+    <h3 class="vocab-group-title" style="margin-top:34px;">📄 Phần 2 — Bài viết Task 7 (đề thi cuối kỳ)</h3>
+    <p class="section-desc">Chọn 1 trong 3 đề bên dưới, rồi hoàn thành lần lượt từng bước để viết một bài hoàn chỉnh khoảng 60–80 từ.</p>
+    <div id="writingTask7Area"></div>
   </div>
 </section>
 
@@ -204,6 +211,7 @@
   ];
 </script>
 <script src="../../assets/exercises.js"></script>
+<script src="../../assets/writing-task7.js"></script>
 <script src="../../assets/companion.js"></script>
 <script>
 (function(){
@@ -369,6 +377,46 @@
     sample: "My grandfather is the person I admire most. He was born in 1945 in a small village in Vietnam. First, he grew up during a difficult time, but he worked very hard at school. Later, he became a teacher and taught in his village for over thirty years. After that, he wrote a book about local history, and many students still read it today. Finally, he won a prize for his contribution to education. I admire him because he was kind, patient, and never gave up.",
     sectionKey: 'writing', unitId: UNIT_ID, unitNum: UNIT_NUM, total: TOTAL,
   });
+
+  /* ---------------- WRITING TASK 7 ---------------- */
+  lcRenderWritingTask7Set(document.getElementById('writingTask7Area'), [
+    {
+      id:'10.1', genre:'blog', title:'Đề 10.1: Write a blog post about a special day in your life',
+      prompt:'Write a blog post about a special day in your life.',
+      questions:[
+        'What was the day, and when was it?',
+        'What did you do, and who were you with?',
+        'How did you feel, and why was it special?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "My Busy Weekday\n\nI'm a university student, so my weekdays are always busy. I get up at six and have breakfast with my family. Then I take the bus to school. My classes start at seven thirty.\n\nIn the afternoon, I study in the library or play badminton with my friends. I get home at five thirty. In the evening, I have dinner, do my homework and watch TV. I go to bed at eleven. It's a long day, but I love it!",
+        notes:'Cần chú ý: có tiêu đề; chia đoạn theo ý; câu kết nêu cảm nghĩ; dùng simple present, then, so, but, contractions.' }
+    },
+    {
+      id:'10.2', genre:'social', title:'Đề 10.2: Write a social media post about what you did last weekend',
+      prompt:'Write a social media post about what you did last weekend.',
+      questions:[
+        'Where did you go, and who did you go with?',
+        'What did you do first, and what did you do after that?',
+        'Did you have a good time? Why or why not?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Hi everyone! Let me tell you about my favorite musician. His name is Ed Sheeran and he is from England. He is a singer and a songwriter. He is friendly, funny and very talented. I love his songs because they are beautiful and easy to sing. My favorite song is \"Perfect\". I listen to it every day on my way to school. Who is your favorite musician?\n\n#music #EdSheeran",
+        notes:'Cần chú ý: câu mở chào người đọc; trả lời đủ các câu gợi ý; kết bằng câu hỏi và hashtag; dùng be, and, because.' }
+    },
+    {
+      id:'10.3', genre:'postcard', title:'Đề 10.3: Write a postcard to your friend about your visit to a museum',
+      prompt:'Write a postcard to your friend about your visit to a museum.',
+      questions:[
+        'Which museum did you visit, and when?',
+        'What interesting objects did you see there?',
+        'What did you learn, and what was your favorite object?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Dear Lan,\n\nGreetings from Da Lat! I'm here with my family for five days. The weather is cool and the city is beautiful. Yesterday we visited Xuan Huong Lake and took lots of photos. Today we are riding bikes around the flower gardens. I think the food here is great, especially the hot soy milk and grilled rice paper. The people are very friendly too. See you next week!\n\nLove,\nMai",
+        notes:'Cần chú ý: có lời chào đầu và cuối + tên; nêu ý kiến bằng I think.' }
+    }
+  ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
 })();
 </script>

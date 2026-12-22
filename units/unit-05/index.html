@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing-task7.css">
 </head>
 <body data-unit-id="u05" data-total-sections="5">
 
@@ -177,6 +178,7 @@
     </div>
     <p class="section-desc">Dạng bài: viết câu hoàn chỉnh dựa trên gợi ý tiếng Việt.</p>
 
+    <h3 class="vocab-group-title">✏️ Phần 1 — Luyện câu</h3>
     <div class="guide-box">
       <h4>📝 Hướng dẫn cách viết câu</h4>
       <ol>
@@ -189,6 +191,10 @@
     </div>
 
     <div id="writingArea"></div>
+
+    <h3 class="vocab-group-title" style="margin-top:34px;">📄 Phần 2 — Bài viết Task 7 (đề thi cuối kỳ)</h3>
+    <p class="section-desc">Chọn 1 trong 3 đề bên dưới, rồi hoàn thành lần lượt từng bước để viết một bài hoàn chỉnh khoảng 60–80 từ.</p>
+    <div id="writingTask7Area"></div>
   </div>
 </section>
 
@@ -214,6 +220,7 @@
   ];
 </script>
 <script src="../../assets/exercises.js"></script>
+<script src="../../assets/writing-task7.js"></script>
 <script src="../../assets/companion.js"></script>
 <script>
 (function(){
@@ -395,6 +402,46 @@
     {prompt:"Viết 1 câu nói bạn có thể làm gì trong giờ nghỉ (dùng 'can').", sample:'I can play the guitar in my free time.'},
     {prompt:"Viết 1 câu nói một việc bạn không thể làm (dùng 'can't').", sample:"I can't swim, so I don't go to the pool."},
     {prompt:'Viết 1 câu nói lý do bạn thích một hoạt động giải trí nào đó.', sample:"I enjoy reading at the library because it's quiet and relaxing."},
+  ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
+
+  /* ---------------- WRITING TASK 7 ---------------- */
+  lcRenderWritingTask7Set(document.getElementById('writingTask7Area'), [
+    {
+      id:'5.1', genre:'blog', title:'Đề 5.1: Write a blog post about the food you eat every day',
+      prompt:'Write a blog post about the food you eat every day.',
+      questions:[
+        'What do you usually have for breakfast?',
+        'What do you usually eat for lunch and dinner, and where?',
+        'What is your favorite food, and how often do you eat it?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "My Busy Weekday\n\nI'm a university student, so my weekdays are always busy. I get up at six and have breakfast with my family. Then I take the bus to school. My classes start at seven thirty.\n\nIn the afternoon, I study in the library or play badminton with my friends. I get home at five thirty. In the evening, I have dinner, do my homework and watch TV. I go to bed at eleven. It's a long day, but I love it!",
+        notes:'Cần chú ý: có tiêu đề; chia đoạn theo ý; câu kết nêu cảm nghĩ; dùng simple present, then, so, but, contractions.' }
+    },
+    {
+      id:'5.2', genre:'social', title:'Đề 5.2: Write a social media post about how a family member or friend spends his/her free time',
+      prompt:'Write a social media post about how a family member or friend spends his/her free time.',
+      questions:[
+        'Who is he/she?',
+        'What does he/she do in his/her free time?',
+        'How often does he/she do it, and why does he/she like it?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Hi everyone! Let me tell you about my favorite musician. His name is Ed Sheeran and he is from England. He is a singer and a songwriter. He is friendly, funny and very talented. I love his songs because they are beautiful and easy to sing. My favorite song is \"Perfect\". I listen to it every day on my way to school. Who is your favorite musician?\n\n#music #EdSheeran",
+        notes:'Cần chú ý: câu mở chào người đọc; trả lời đủ các câu gợi ý; kết bằng câu hỏi và hashtag; dùng be, and, because.' }
+    },
+    {
+      id:'5.3', genre:'review', title:'Đề 5.3: Write an online review of a restaurant or food stall near your home',
+      prompt:'Write an online review of a restaurant or food stall near your home.',
+      questions:[
+        'What is the name of the place and where is it?',
+        'What food and drinks does it have, and how much are they?',
+        'How often do you go there, and do you recommend it?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Green Leaf Café – Rating: 4/5\n\nGreen Leaf Café is on Tran Phu Street, next to the park. It's a small but beautiful café. There are lots of plants and there is a big window, so it's bright and quiet. There are some comfortable sofas upstairs. The coffee is delicious and cheap, but there isn't any parking for cars. I go there on weekends because it's a great place to study or meet friends. I really recommend it!",
+        notes:'Cần chú ý: có tên và điểm đánh giá; nêu cả ưu và nhược điểm; kết bằng lời khuyên; dùng there is/are, some/any, because.' }
+    }
   ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
 })();

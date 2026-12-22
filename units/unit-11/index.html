@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing-task7.css">
 </head>
 <body data-unit-id="u11" data-total-sections="5">
 
@@ -162,7 +163,12 @@
     </div>
     <p class="section-desc">Chủ đề: Một bữa tiệc hoặc sự kiện vui bạn đã tham gia hoặc sắp tổ chức.</p>
 
+    <h3 class="vocab-group-title">✏️ Phần 1 — Luyện bài luận ngắn</h3>
     <div id="writingArea"></div>
+
+    <h3 class="vocab-group-title" style="margin-top:34px;">📄 Phần 2 — Bài viết Task 7 (đề thi cuối kỳ)</h3>
+    <p class="section-desc">Chọn 1 trong 3 đề bên dưới, rồi hoàn thành lần lượt từng bước để viết một bài hoàn chỉnh khoảng 60–80 từ.</p>
+    <div id="writingTask7Area"></div>
   </div>
 </section>
 
@@ -188,6 +194,7 @@
   ];
 </script>
 <script src="../../assets/exercises.js"></script>
+<script src="../../assets/writing-task7.js"></script>
 <script src="../../assets/companion.js"></script>
 <script>
 (function(){
@@ -336,6 +343,46 @@
     sample: "Last month, I went to my best friend Lan's birthday party. First of all, about fifteen people came, and we had pizza, cake, and juice together. Also, we played games and sang songs until midnight, and Lan's brother took funny photos for everyone. Besides, the most interesting part was a surprise dance performance that made everyone laugh. It was one of the happiest days of my life. Next month, I am going to organize a small party for my own birthday. I am going to invite my close friends and cook some food myself. In the end, I hope everyone will enjoy the party and we will have wonderful memories together.",
     sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL,
   });
+
+  /* ---------------- WRITING TASK 7 ---------------- */
+  lcRenderWritingTask7Set(document.getElementById('writingTask7Area'), [
+    {
+      id:'11.1', genre:'social', title:'Đề 11.1: Write a social media post to introduce yourself to a new hobby club',
+      prompt:'Write a social media post to introduce yourself to a new hobby club.',
+      questions:[
+        'What do you like doing in your free time?',
+        'What do you love doing on weekends, and what do you hate doing?',
+        'What do you want to do with the club members?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Hi everyone! Let me tell you about my favorite musician. His name is Ed Sheeran and he is from England. He is a singer and a songwriter. He is friendly, funny and very talented. I love his songs because they are beautiful and easy to sing. My favorite song is \"Perfect\". I listen to it every day on my way to school. Who is your favorite musician?\n\n#music #EdSheeran",
+        notes:'Cần chú ý: câu mở chào người đọc; trả lời đủ các câu gợi ý; kết bằng câu hỏi và hashtag; dùng be, and, because.' }
+    },
+    {
+      id:'11.2', genre:'review', title:'Đề 11.2: Write an online review of a movie or TV show you enjoy',
+      prompt:'Write an online review of a movie or TV show you enjoy.',
+      questions:[
+        'What is the name of the movie or TV show, and what is it about?',
+        'Who are the actors, and what do you think of them?',
+        'What do you enjoy about it, and do you recommend it?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Green Leaf Café – Rating: 4/5\n\nGreen Leaf Café is on Tran Phu Street, next to the park. It's a small but beautiful café. There are lots of plants and there is a big window, so it's bright and quiet. There are some comfortable sofas upstairs. The coffee is delicious and cheap, but there isn't any parking for cars. I go there on weekends because it's a great place to study or meet friends. I really recommend it!",
+        notes:'Cần chú ý: có tên và điểm đánh giá; nêu cả ưu và nhược điểm; kết bằng lời khuyên; dùng there is/are, some/any, because.' }
+    },
+    {
+      id:'11.3', genre:'blog', title:'Đề 11.3: Write a blog post about a sports team or singer you are a big fan of',
+      prompt:'Write a blog post about a sports team or singer you are a big fan of.',
+      questions:[
+        'Who is your favorite team or singer?',
+        'When did you become a fan, and what do you like doing to support them?',
+        'Why do you love them?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "My Busy Weekday\n\nI'm a university student, so my weekdays are always busy. I get up at six and have breakfast with my family. Then I take the bus to school. My classes start at seven thirty.\n\nIn the afternoon, I study in the library or play badminton with my friends. I get home at five thirty. In the evening, I have dinner, do my homework and watch TV. I go to bed at eleven. It's a long day, but I love it!",
+        notes:'Cần chú ý: có tiêu đề; chia đoạn theo ý; câu kết nêu cảm nghĩ; dùng simple present, then, so, but, contractions.' }
+    }
+  ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
 })();
 </script>

@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing-task7.css">
 </head>
 <body data-unit-id="u04" data-total-sections="5">
 
@@ -170,6 +171,7 @@
     </div>
     <p class="section-desc">Dạng bài: thêm từ còn thiếu để hoàn chỉnh câu.</p>
 
+    <h3 class="vocab-group-title">✏️ Phần 1 — Luyện câu</h3>
     <div class="guide-box">
       <h4>📝 Hướng dẫn cách làm</h4>
       <ol>
@@ -183,6 +185,10 @@
     </div>
 
     <div id="writingArea"></div>
+
+    <h3 class="vocab-group-title" style="margin-top:34px;">📄 Phần 2 — Bài viết Task 7 (đề thi cuối kỳ)</h3>
+    <p class="section-desc">Chọn 1 trong 3 đề bên dưới, rồi hoàn thành lần lượt từng bước để viết một bài hoàn chỉnh khoảng 60–80 từ.</p>
+    <div id="writingTask7Area"></div>
   </div>
 </section>
 
@@ -208,6 +214,7 @@
   ];
 </script>
 <script src="../../assets/exercises.js"></script>
+<script src="../../assets/writing-task7.js"></script>
 <script src="../../assets/companion.js"></script>
 <script>
 (function(){
@@ -381,6 +388,46 @@
     {pre:"It's twenty", post:'ten right now.', answers:['after']},
     {pre:'I was born', post:'December, the last month of the year.', answers:['in']},
     {pre:'We usually watch a movie together', post:'Friday evening.', answers:['on']},
+  ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
+
+  /* ---------------- WRITING TASK 7 ---------------- */
+  lcRenderWritingTask7Set(document.getElementById('writingTask7Area'), [
+    {
+      id:'4.1', genre:'blog', title:'Đề 4.1: Write a blog post about your typical weekday',
+      prompt:'Write a blog post about your typical weekday.',
+      questions:[
+        'What time do you get up, and what do you do in the morning?',
+        'What do you do in the afternoon?',
+        'What do you do in the evening, and what time do you go to bed?'
+      ],
+      sample:{ isExactMatch:true, text:
+        "My Busy Weekday\n\nI'm a university student, so my weekdays are always busy. I get up at six and have breakfast with my family. Then I take the bus to school. My classes start at seven thirty.\n\nIn the afternoon, I study in the library or play badminton with my friends. I get home at five thirty. In the evening, I have dinner, do my homework and watch TV. I go to bed at eleven. It's a long day, but I love it!",
+        notes:'Cần chú ý: có tiêu đề; chia đoạn theo ý; câu kết nêu cảm nghĩ; dùng simple present, then, so, but, contractions.' }
+    },
+    {
+      id:'4.2', genre:'social', title:'Đề 4.2: Write a social media post about your favorite season or month of the year',
+      prompt:'Write a social media post about your favorite season or month of the year.',
+      questions:[
+        'What is your favorite season or month?',
+        'What is the weather like then?',
+        'What do you and your family or friends do at that time of year?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Hi everyone! Let me tell you about my favorite musician. His name is Ed Sheeran and he is from England. He is a singer and a songwriter. He is friendly, funny and very talented. I love his songs because they are beautiful and easy to sing. My favorite song is \"Perfect\". I listen to it every day on my way to school. Who is your favorite musician?\n\n#music #EdSheeran",
+        notes:'Cần chú ý: câu mở chào người đọc; trả lời đủ các câu gợi ý; kết bằng câu hỏi và hashtag; dùng be, and, because.' }
+    },
+    {
+      id:'4.3', genre:'postcard', title:'Đề 4.3: Write a postcard to your friend from a summer camp',
+      prompt:'Write a postcard to your friend from a summer camp.',
+      questions:[
+        'Where is the camp and who are you with?',
+        'What do you do every day at the camp?',
+        'What do you like about it?'
+      ],
+      sample:{ isExactMatch:false, text:
+        "Dear Lan,\n\nGreetings from Da Lat! I'm here with my family for five days. The weather is cool and the city is beautiful. Yesterday we visited Xuan Huong Lake and took lots of photos. Today we are riding bikes around the flower gardens. I think the food here is great, especially the hot soy milk and grilled rice paper. The people are very friendly too. See you next week!\n\nLove,\nMai",
+        notes:'Cần chú ý: có lời chào đầu và cuối + tên; nêu ý kiến bằng I think.' }
+    }
   ], {sectionKey:'writing', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
 })();
