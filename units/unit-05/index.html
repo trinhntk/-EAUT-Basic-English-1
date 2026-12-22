@@ -349,14 +349,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! What do you usually do in your break?'},
-    {speaker:'B', text:'I usually go to the café near my house. I like it there.'},
-    {speaker:'A', text:'Nice! Can you cook? I want to try making coffee at home.'},
-    {speaker:'B', text:"Yes, I can! I can make good coffee, but I can't bake cakes."},
-    {speaker:'A', text:'That\'s okay. Do you like going to the gym too?'},
-    {speaker:'B', text:"Sometimes. I can swim, but I can't play tennis very well."},
-    {speaker:'A', text:"Let's go to the park this weekend. We can relax and talk."},
-    {speaker:'B', text:'Great idea! I love spending my free time outdoors.'},
+      {speaker:'A', text:'What does Minh usually do after work?'},
+      {speaker:'B', text:'He usually goes to the gym. He never skips a day.'},
+      {speaker:'A', text:'Wow, what time does he finish?'},
+      {speaker:'B', text:'He finishes at seven thirty, then he has dinner.'},
+      {speaker:'A', text:'What does he usually have for dinner?'},
+      {speaker:'B', text:'He often has rice and grilled fish.'},
+      {speaker:'A', text:'Does he ever eat fast food?'},
+      {speaker:'B', text:'No, he rarely eats fast food. He prefers home-cooked meals.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -368,11 +368,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'Where does B usually go during the break?', options:['Café','Gym','Park','Library'], answer:0},
-    {text:'What can B make well?', options:['Coffee','Cake','Tea','Pizza'], answer:0},
-    {text:"What can't B do?", options:['Swim','Bake cakes','Go to the café','Make coffee'], answer:1},
-    {text:'Where will A and B go this weekend?', options:['The gym','The café','The park','The library'], answer:2},
-    {text:'True or False: B can play tennis very well.', options:['True','False'], answer:1},
+    {text:'What does Minh usually do after work?', options:['Go to the gym', 'Watch TV', 'Read books', 'Cook'], answer:0},
+    {text:'How often does he skip the gym?', options:['Always', 'Often', 'Never', 'Sometimes'], answer:2},
+    {text:'What time does he finish at the gym?', options:['6:30', '7:00', '7:30', '8:00'], answer:2},
+    {text:'What does he often have for dinner?', options:['Noodles', 'Rice and grilled fish', 'Pizza', 'Salad'], answer:1},
+    {text:'How often does he eat fast food?', options:['Always', 'Often', 'Rarely', 'Sometimes'], answer:2},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

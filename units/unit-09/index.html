@@ -336,16 +336,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! How was your weekend?'},
-    {speaker:'B', text:'It was great! I went camping with my family.'},
-    {speaker:'A', text:'Wow, where did you go?'},
-    {speaker:'B', text:'We went to Tam Dao. We arrived on Saturday morning.'},
-    {speaker:'A', text:'What did you do there?'},
-    {speaker:'B', text:'We hiked up the mountain and took a lot of photos.'},
-    {speaker:'A', text:'Did you see any wildlife?'},
-    {speaker:'B', text:'Yes, we saw some monkeys! It was amazing.'},
-    {speaker:'A', text:'That sounds fun. Did you stay overnight?'},
-    {speaker:'B', text:'Yes, we stayed in a small cabin and cooked dinner together.'},
+      {speaker:'A', text:'Where were you last weekend?'},
+      {speaker:'B', text:'I was in Hoi An. I visited the old town and tried some local food.'},
+      {speaker:'A', text:'Sounds great! When did you arrive?'},
+      {speaker:'B', text:'I arrived on Friday and stayed until Sunday.'},
+      {speaker:'A', text:'What did you like best?'},
+      {speaker:'B', text:'I loved the lanterns at night. I\'d really recommend the walking tour.'},
+      {speaker:'A', text:'Was the weather good?'},
+      {speaker:'B', text:'Yes, it was sunny the whole time.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -357,11 +355,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'Where did B go camping?', options:['Sapa','Tam Dao','Da Lat','Hanoi'], answer:1},
-    {text:'When did they arrive?', options:['Friday night','Saturday morning','Sunday','Saturday night'], answer:1},
-    {text:'What did they do on the mountain?', options:['Swam','Hiked and took photos','Fished','Went shopping'], answer:1},
-    {text:'What animals did they see?', options:['Birds','Monkeys','Deer','Tigers'], answer:1},
-    {text:'Where did they stay overnight?', options:['A hotel','A cabin','A tent','A friend\'s house'], answer:1},
+    {text:'Where was she last weekend?', options:['Hoi An', 'Da Nang', 'Hue', 'Nha Trang'], answer:0},
+    {text:'When did she arrive?', options:['Thursday', 'Friday', 'Saturday', 'Sunday'], answer:1},
+    {text:'What did she like best?', options:['The lanterns at night', 'The food', 'The beach', 'The museum'], answer:0},
+    {text:'What does she recommend?', options:['The walking tour', 'A boat trip', 'A cooking class', 'Shopping'], answer:0},
+    {text:'Was the weather good?', options:['Yes', 'No'], answer:0},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

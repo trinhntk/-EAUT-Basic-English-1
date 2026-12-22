@@ -350,14 +350,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:"Hi Minh! What's your favorite kind of music?"},
-    {speaker:'B', text:'Hi Lan! I love pop music. My favorite singer is Jack.'},
-    {speaker:'A', text:'Really? Where is he from?'},
-    {speaker:'B', text:"He's from Vietnam. His songs are very popular now."},
-    {speaker:'A', text:'Who is your favorite foreign singer?'},
-    {speaker:'B', text:'My favorite foreign singer is from Korea. Her name is IU.'},
-    {speaker:'A', text:'Nice! When is your next concert?'},
-    {speaker:'B', text:"It's next Saturday. Our whole class is going together!"},
+      {speaker:'A', text:'Hi Mai! What\'s your favorite band?'},
+      {speaker:'B', text:'My favorite band is Sky Wave. They\'re Korean.'},
+      {speaker:'A', text:'Cool! How old is the lead singer?'},
+      {speaker:'B', text:'She\'s twenty-four.'},
+      {speaker:'A', text:'And when\'s their next concert?'},
+      {speaker:'B', text:'It\'s on a Saturday, the 25th of May.'},
+      {speaker:'A', text:'Are you going with your sister?'},
+      {speaker:'B', text:'Yes, we’re going together. She loves them too.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -369,11 +369,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:"What is Minh's favorite kind of music?", options:['Pop music','Rock music','Jazz music','Classical music'], answer:0},
-    {text:"Who is Minh's favorite Vietnamese singer?", options:['IU','Jack','Minh','Lan'], answer:1},
-    {text:'Where is Jack from?', options:['Korea','Japan','Vietnam','the USA'], answer:2},
-    {text:"Where is Minh's favorite foreign singer from?", options:['Vietnam','Korea','Japan','Spain'], answer:1},
-    {text:'When is the concert?', options:['Next Friday','Next Sunday','Next Saturday','Next Monday'], answer:2},
+    {text:'What\'s the name of Mai\'s favorite band?', options:['Sky Wave', 'Blue Moon', 'Star Girls', 'Sky Blue'], answer:0},
+    {text:'What nationality is the band?', options:['Korean', 'Japanese', 'Vietnamese', 'American'], answer:0},
+    {text:'How old is the lead singer?', options:['14', '24', '42', '20'], answer:1},
+    {text:'What day is the concert?', options:['Friday', 'Saturday', 'Sunday', 'Monday'], answer:1},
+    {text:'Who is Mai going with?', options:['Her sister', 'Her friend', 'Her mother', 'Alone'], answer:0},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

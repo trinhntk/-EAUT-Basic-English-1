@@ -284,16 +284,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! Are you free this Saturday?'},
-    {speaker:'B', text:'Yes, I am. Why?'},
-    {speaker:'A', text:"Let's have a party for Mai's birthday."},
-    {speaker:'B', text:"That's a good idea! Where shall we have it?"},
-    {speaker:'A', text:'How about having it at my house?'},
-    {speaker:'B', text:'Sounds great! What about the food?'},
-    {speaker:'A', text:"Why don't we get takeout food from that new restaurant?"},
-    {speaker:'B', text:"Good idea. It's near the theater, so it's easy to order."},
-    {speaker:'A', text:"Great! I'll invite Tom and Lan too."},
-    {speaker:'B', text:"Perfect. I can't wait for the party!"},
+      {speaker:'A', text:'Let\'s do something this weekend.'},
+      {speaker:'B', text:'Sure! How about trying that new restaurant downtown?'},
+      {speaker:'A', text:'Great idea! What time should we meet?'},
+      {speaker:'B', text:'Shall we meet at seven on Saturday evening?'},
+      {speaker:'A', text:'Sounds good. Where exactly is it?'},
+      {speaker:'B', text:'It\'s next to the cinema on Le Loi Street.'},
+      {speaker:'A', text:'Perfect. Why don\'t we invite Hoa too?'},
+      {speaker:'B', text:'Good idea, I\'ll message her now.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -305,11 +303,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'What are A and B planning?', options:["A party for Mai's birthday",'A trip to Japan','A football match','A music exam'], answer:0},
-    {text:'When is the party?', options:['This Saturday','Next Monday','Tomorrow morning','Next month'], answer:0},
-    {text:'Where will the party be?', options:['At a restaurant',"At A's house",'At the theater','At the museum'], answer:1},
-    {text:'What will they do about the food?', options:['Cook at home','Get takeout food','Go to a restaurant','Order pizza online'], answer:1},
-    {text:'Who else will A invite?', options:['Tom and Lan','Mai and Lan','Tom and Mai','No one else'], answer:0},
+    {text:'What does B suggest?', options:['A new restaurant', 'A movie', 'A concert', 'A park'], answer:0},
+    {text:'What time will they meet?', options:['Six', 'Seven', 'Eight', 'Nine'], answer:1},
+    {text:'What day are they meeting?', options:['Friday', 'Saturday', 'Sunday', 'Monday'], answer:1},
+    {text:'Where is the restaurant?', options:['Next to the cinema', 'Next to the museum', 'In the park', 'Downtown near the market'], answer:0},
+    {text:'Who do they decide to invite?', options:['Hoa', 'Mai', 'Linh', 'No one'], answer:0},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

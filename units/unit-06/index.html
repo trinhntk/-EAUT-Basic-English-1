@@ -343,14 +343,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! Can I ask about the room for rent?'},
-    {speaker:'B', text:'Yes, of course. How can I help you?'},
-    {speaker:'A', text:'Is it near the museum and the theater?'},
-    {speaker:'B', text:"Yes, it is. It's only five minutes away."},
-    {speaker:'A', text:'Great! Is there a kitchen in the apartment?'},
-    {speaker:'B', text:"Yes, there is. There's also a small living room with a couch and a coffee table."},
-    {speaker:'A', text:'Are there any closets in the bedroom?'},
-    {speaker:'B', text:"Yes, there are two closets, and there's a nice window too."},
+      {speaker:'A', text:'Is there a supermarket near your apartment?'},
+      {speaker:'B', text:'Yes, there is. It\'s next to the bus stop, across from the pharmacy.'},
+      {speaker:'A', text:'Great! How many bedrooms are there in your apartment?'},
+      {speaker:'B', text:'There are two bedrooms and one bathroom.'},
+      {speaker:'A', text:'Is there a balcony?'},
+      {speaker:'B', text:'Yes, there\'s a small balcony with a nice view of the park.'},
+      {speaker:'A', text:'How do I get to your building from the bus stop?'},
+      {speaker:'B', text:'Go straight on, then turn left. It\'s the third building on the right.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -362,11 +362,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'What does speaker A want to ask about?', options:['A room for rent','A job','A museum ticket','A restaurant table'], answer:0},
-    {text:'Is the apartment near the museum and the theater?', options:['Yes, it is',"No, it isn't",'Only near the museum','Only near the theater'], answer:0},
-    {text:'How far is the apartment from there?', options:['Five minutes away','Fifteen minutes away','One hour away','It is not mentioned'], answer:0},
-    {text:'What is in the living room?', options:['A couch and a coffee table','A bed and a closet','A shower and a mirror','An oven and a fridge'], answer:0},
-    {text:'How many closets are there in the bedroom?', options:['One','Two','Three','None'], answer:1},
+    {text:'Where is the supermarket?', options:['Next to the bus stop', 'Behind the bank', 'In the park', 'Far away'], answer:0},
+    {text:'How many bedrooms does the apartment have?', options:['One', 'Two', 'Three', 'Four'], answer:1},
+    {text:'Is there a balcony?', options:['Yes', 'No'], answer:0},
+    {text:'What can you see from the balcony?', options:['The park', 'The river', 'The street', 'The mountains'], answer:0},
+    {text:'How do you get to the building?', options:['Turn right first', 'Go straight, then turn left', 'Take a bus', 'Turn left, then go straight'], answer:1},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

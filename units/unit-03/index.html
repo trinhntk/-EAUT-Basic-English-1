@@ -333,16 +333,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! Is this your phone?'},
-    {speaker:'B', text:"No, that's not my phone. My phone is black."},
-    {speaker:'A', text:'Oh, sorry! Hey, do you have a big family?'},
-    {speaker:'B', text:'Yes, I have two sisters and one brother.'},
-    {speaker:'A', text:'Nice! Do you have a pet?'},
-    {speaker:'B', text:"No, I don't have a pet. But my grandmother has a cat."},
-    {speaker:'A', text:"That's nice! What does your brother do?"},
-    {speaker:'B', text:"He's a builder. He has a green car."},
-    {speaker:'A', text:'Cool! Is this your umbrella?'},
-    {speaker:'B', text:"Yes, it is! Thanks, that's my umbrella."},
+      {speaker:'A', text:'Is that your brother in the photo?'},
+      {speaker:'B', text:'Yes, that’s Jake. He has short black hair and brown eyes.'},
+      {speaker:'A', text:'Does he wear glasses?'},
+      {speaker:'B', text:'No, he doesn\'t. But he has a red backpack in that photo.'},
+      {speaker:'A', text:'How many brothers do you have?'},
+      {speaker:'B', text:'I have two brothers and one sister.'},
+      {speaker:'A', text:'Nice! Does your sister have children?'},
+      {speaker:'B', text:'Yes, she has two daughters.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -354,11 +352,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:"What color is B's phone?", options:['Black','Blue','Red','White'], answer:0},
-    {text:'How many sisters does B have?', options:['One','Two','Three','Four'], answer:1},
-    {text:'Does B have a pet?', options:['Yes','No'], answer:1},
-    {text:'Who has a cat?', options:["B's mother","B's grandmother","B's sister","B's brother"], answer:1},
-    {text:"What does B's brother do?", options:['Doctor','Builder','Teacher','Engineer'], answer:1},
+    {text:'Who is Jake?', options:['Her brother', 'Her father', 'Her friend', 'Her uncle'], answer:0},
+    {text:'What color is Jake\'s hair?', options:['Blond', 'Short black', 'Long brown', 'Grey'], answer:1},
+    {text:'Does Jake wear glasses?', options:['Yes', 'No'], answer:1},
+    {text:'How many brothers does she have?', options:['One', 'Two', 'Three', 'Four'], answer:1},
+    {text:'Does her sister have children?', options:['Yes, two daughters', 'No', 'Yes, one son', 'Yes, two sons'], answer:0},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

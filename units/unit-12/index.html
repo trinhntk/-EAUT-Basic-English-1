@@ -341,16 +341,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:"Hey! I heard you're going on vacation soon. Where are you going to travel to?"},
-    {speaker:'B', text:"I'm going to travel to Da Lat with my family."},
-    {speaker:'A', text:'Nice! When are you going to leave?'},
-    {speaker:'B', text:"We're going to leave next Friday morning."},
-    {speaker:'A', text:'How are you going to get there?'},
-    {speaker:'B', text:"We're going to go by car — it's about seven hours from here."},
-    {speaker:'A', text:'What are you going to do there?'},
-    {speaker:'B', text:"We're going to go sightseeing and visit a beautiful lake. We're also going to buy a guidebook first."},
-    {speaker:'A', text:"Sounds amazing! Don't forget your camera."},
-    {speaker:'B', text:"Don't worry, I'm going to pack it tonight along with my sunglasses."},
+      {speaker:'A', text:'Are you going to travel this summer?'},
+      {speaker:'B', text:'Yes, I\'m going to visit Hanoi. I\'m going to take the train.'},
+      {speaker:'A', text:'When are you going to leave?'},
+      {speaker:'B', text:'I\'m going to leave on the 10th of June, for five days.'},
+      {speaker:'A', text:'What are you going to pack?'},
+      {speaker:'B', text:'I\'m going to pack light clothes and a camera.'},
+      {speaker:'A', text:'Are you going to stay in a hotel?'},
+      {speaker:'B', text:'No, I\'m going to stay with my cousin.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -362,11 +360,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'Where is B going to travel to?', options:['Da Lat','Da Nang','Ha Long Bay','Hanoi'], answer:0},
-    {text:'Who is B traveling with?', options:['Friends','Family','Classmates','Alone'], answer:1},
-    {text:'When are they going to leave?', options:['Next Monday','Next Friday morning','Next Friday night','Tomorrow'], answer:1},
-    {text:'How are they going to travel?', options:['By plane','By train','By car','By bus'], answer:2},
-    {text:'What is B going to pack along with the camera?', options:['A tent','Sunglasses','A guidebook','Skiing goggles'], answer:1},
+    {text:'Where is he going to visit?', options:['Hanoi', 'Hue', 'Da Lat', 'Sapa'], answer:0},
+    {text:'How is he going to travel?', options:['By train', 'By plane', 'By bus', 'By car'], answer:0},
+    {text:'When is he going to leave?', options:['June 1st', 'June 10th', 'July 10th', 'May 10th'], answer:1},
+    {text:'How many days is the trip?', options:['Three', 'Four', 'Five', 'Six'], answer:2},
+    {text:'Where is he going to stay?', options:['A hotel', 'His cousin\'s house', 'A hostel', 'A tent'], answer:1},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

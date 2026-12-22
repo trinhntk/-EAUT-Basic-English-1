@@ -331,16 +331,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! What time is it now?'},
-    {speaker:'B', text:"It's half past seven. Why?"},
-    {speaker:'A', text:'I usually go to work at eight o\'clock.'},
-    {speaker:'B', text:'When do you finish work?'},
-    {speaker:'A', text:'I finish work at five thirty in the afternoon.'},
-    {speaker:'B', text:'What time do you have dinner?'},
-    {speaker:'A', text:'I have dinner at quarter after six, then I watch TV.'},
-    {speaker:'B', text:'What time do you go to bed?'},
-    {speaker:'A', text:'I go to bed around ten thirty at night.'},
-    {speaker:'B', text:"Let's meet at two o'clock on Saturday!"},
+      {speaker:'A', text:'What time do you get up on weekdays?'},
+      {speaker:'B', text:'I get up at six thirty. Then I have breakfast at seven.'},
+      {speaker:'A', text:'What time do you start work?'},
+      {speaker:'B', text:'We start work at eight fifteen.'},
+      {speaker:'A', text:'When\'s your birthday?'},
+      {speaker:'B', text:'It\'s in September. What about you?'},
+      {speaker:'A', text:'Mine’s in March. Do you and your classmates finish class at the same time?'},
+      {speaker:'B', text:'Yes, we finish at five o’clock every day.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -352,11 +350,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'What time is it at the start of the conversation?', options:['7:00','7:30','8:00'], answer:1},
-    {text:'What time does A go to work?', options:["Seven o'clock","Eight o'clock","Eight thirty"], answer:1},
-    {text:'What time does A finish work?', options:["Five o'clock",'Five thirty',"Six o'clock"], answer:1},
-    {text:'What time does A have dinner?', options:['Quarter after six','Quarter till six','Six thirty'], answer:0},
-    {text:'When will A and B meet?', options:['Monday','Saturday','Sunday'], answer:1},
+    {text:'What time does she get up?', options:['6:00', '6:15', '6:30', '7:00'], answer:2},
+    {text:'What time does she have breakfast?', options:['6:30', '7:00', '7:15', '8:00'], answer:1},
+    {text:'What time do they start work?', options:['7:15', '8:00', '8:15', '9:00'], answer:2},
+    {text:'When is her birthday?', options:['August', 'September', 'October', 'November'], answer:1},
+    {text:'What time do they finish class?', options:['4:00', '4:30', '5:00', '5:30'], answer:2},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

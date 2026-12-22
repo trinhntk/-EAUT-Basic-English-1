@@ -318,14 +318,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:"Hi Linh! It's Minh. What are you doing right now?"},
-    {speaker:'B', text:"Hi Minh! I'm having lunch with my sister."},
-    {speaker:'A', text:'Oh nice! Where are you?'},
-    {speaker:'B', text:"We're at a small restaurant near the library."},
-    {speaker:'A', text:'Are you going shopping after lunch?'},
-    {speaker:'B', text:"Yes, we are! We're going to buy some new clothes."},
-    {speaker:'A', text:"Sounds fun! I'm just watching TV at home right now."},
-    {speaker:'B', text:"Haha, OK. Let's meet at the café at 5 pm!"},
+      {speaker:'A', text:'Where\'s Linh? I can\'t see her.'},
+      {speaker:'B', text:'She\'s over there, by the door. She\'s wearing a long blue dress.'},
+      {speaker:'A', text:'Oh, I see her now! Is she talking to someone?'},
+      {speaker:'B', text:'Yes, she’s talking to a tall man in a gray suit.'},
+      {speaker:'A', text:'What are they doing now?'},
+      {speaker:'B', text:'They\'re looking at a beautiful little painting on the wall.'},
+      {speaker:'A', text:'How much is that painting, do you know?'},
+      {speaker:'B', text:'I think it\'s eighty dollars.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -337,11 +337,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'What is Minh doing right now?', options:['Having lunch','Watching TV','Going shopping','Reading a book'], answer:1},
-    {text:'What is Linh doing right now?', options:['Watching TV','Having lunch with her sister','Reading the newspaper','Taking a photo'], answer:1},
-    {text:'Where are Linh and her sister?', options:['At the library','At a restaurant near the library','At home','At a party'], answer:1},
-    {text:'What will Linh do after lunch?', options:['Go to the bank','Watch a movie','Go shopping','Have a meeting'], answer:2},
-    {text:'What time will they meet at the café?', options:['3 pm','4 pm','5 pm','6 pm'], answer:2},
+    {text:'What is Linh wearing?', options:['A long blue dress', 'A short red skirt', 'A green jacket', 'Black pants'], answer:0},
+    {text:'Who is Linh talking to?', options:['A tall man in a gray suit', 'A short woman', 'Her sister', 'A waiter'], answer:0},
+    {text:'What are they looking at?', options:['A painting', 'A menu', 'A phone', 'A book'], answer:0},
+    {text:'How is the painting described?', options:['Beautiful and little', 'Big and old', 'Modern and large', 'Small and ugly'], answer:0},
+    {text:'How much is the painting?', options:['$18', '$80', '$800', '$8'], answer:1},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

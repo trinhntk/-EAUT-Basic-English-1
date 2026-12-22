@@ -296,14 +296,13 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Hi! What can you do, Linh?'},
-    {speaker:'B', text:'I can cook very well, and I can play the guitar.'},
-    {speaker:'A', text:"Wow, that's great! Can you drive a car?"},
-    {speaker:'B', text:"No, I can't. I'm too young to drive. What about you?"},
-    {speaker:'A', text:'I can swim and I can speak a little Japanese.'},
-    {speaker:'B', text:'That\'s amazing! Can you ski?'},
-    {speaker:'A', text:"No, I can't. I've never seen snow before!"},
-    {speaker:'B', text:'Me neither. Maybe we can learn together someday.'},
+      {speaker:'A', text:'Can you play any instruments?'},
+      {speaker:'B', text:'Yes, I can play the guitar and the piano. I can\'t play the violin, though.'},
+      {speaker:'A', text:'That\'s impressive! Can you help me book a guitar lesson?'},
+      {speaker:'B', text:'Sure. My teacher’s studio is open on Tuesdays and Thursdays.'},
+      {speaker:'A', text:'Can I have a lesson this Thursday at four?'},
+      {speaker:'B', text:'Let me check... yes, four o\'clock is free.'},
+      {speaker:'A', text:'Great, thank you!'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -315,11 +314,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'What can Linh do well?', options:['Cook and play the guitar','Drive and ski','Swim and speak Japanese','Dance and sing'], answer:0},
-    {text:'Can Linh drive a car?', options:['Yes, she can.',"No, she can't.",'She is learning now.','Not mentioned'], answer:1},
-    {text:'What can the man do?', options:['Cook and drive','Swim and speak a little Japanese','Ski and dance','Play the guitar and sing'], answer:1},
-    {text:'Can the man ski?', options:['Yes, very well.',"No, he can't.",'Yes, a little.','Not mentioned'], answer:1},
-    {text:'What do they want to do together?', options:['Cook dinner','Learn to ski','Play the guitar','Speak Japanese'], answer:1},
+    {text:'What instruments can the man play?', options:['Guitar and piano', 'Only guitar', 'Piano and violin', 'Only violin'], answer:0},
+    {text:'Can he play the violin?', options:['Yes', 'No'], answer:1},
+    {text:'When is the studio open?', options:['Mon & Wed', 'Tue & Thu', 'Every day', 'Weekends only'], answer:1},
+    {text:'What day does the woman want a lesson?', options:['Tuesday', 'Wednesday', 'Thursday', 'Friday'], answer:2},
+    {text:'What time is her lesson?', options:['3 o\'clock', '4 o\'clock', '5 o\'clock', '6 o\'clock'], answer:1},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

@@ -318,14 +318,14 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:'Did you know the first airplane flew in 1903?'},
-    {speaker:'B', text:'Really? Who built it?'},
-    {speaker:'A', text:'Two brothers, Orville and Wilbur Wright, built it in the USA.'},
-    {speaker:'B', text:'Wow! How long was the flight?'},
-    {speaker:'A', text:'It was very short — only 12 seconds!'},
-    {speaker:'B', text:'That\'s amazing. Where did they test it?'},
-    {speaker:'A', text:'They tested it on a beach in North Carolina.'},
-    {speaker:'B', text:"I didn't know that. Thanks for telling me!"},
+      {speaker:'A', text:'Who built this old bridge?'},
+      {speaker:'B', text:'A French engineer built it in 1920.'},
+      {speaker:'A', text:'Really? When did it open to traffic?'},
+      {speaker:'B', text:'It opened two years later, in 1922.'},
+      {speaker:'A', text:'Did many people use it at first?'},
+      {speaker:'B', text:'Yes, thousands of people crossed it every week.'},
+      {speaker:'A', text:'Is it still used today?'},
+      {speaker:'B', text:'No, it isn\'t. It became a walking bridge in 1995.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -337,11 +337,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:'When did the first airplane fly?', options:['1903','1930','1913','1890'], answer:0},
-    {text:'Who built the first airplane?', options:['The Wright brothers','Thomas Edison','Columbus','Marie Curie'], answer:0},
-    {text:'Where did they test the airplane?', options:['In a city','On a beach in North Carolina','In a forest','On a mountain'], answer:1},
-    {text:'How long was the first flight?', options:['About 12 seconds','About 12 minutes','About 1 hour','About 12 hours'], answer:0},
-    {text:'True or False: The flight was very long.', options:['True','False'], answer:1},
+    {text:'Who built the bridge?', options:['A French engineer', 'A Vietnamese architect', 'An American company', 'A local family'], answer:0},
+    {text:'When was it built?', options:['1910', '1920', '1930', '1950'], answer:1},
+    {text:'When did it open to traffic?', options:['1920', '1921', '1922', '1925'], answer:2},
+    {text:'Did many people use it at first?', options:['Yes', 'No'], answer:0},
+    {text:'What happened in 1995?', options:['It became a walking bridge', 'It was destroyed', 'It was rebuilt', 'It closed'], answer:0},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */

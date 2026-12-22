@@ -319,14 +319,15 @@
 
   /* ---------------- LISTENING ---------------- */
   const dialog = [
-    {speaker:'A', text:"Hi! What's your name?"},
-    {speaker:'B', text:"Hi! My name's Tom."},
-    {speaker:'A', text:'Nice to meet you, Tom. Where are you from?'},
-    {speaker:'B', text:"I'm from Canada. And you?"},
-    {speaker:'A', text:"I'm from Vietnam. What's your job, Tom?"},
-    {speaker:'B', text:"I'm a photographer. How about you?"},
-    {speaker:'A', text:"I'm a teacher."},
-    {speaker:'B', text:'Nice to meet you too!'},
+      {speaker:'A', text:'Hi! What\'s your name?'},
+      {speaker:'B', text:'Hi! My name\'s Erik. That\'s E-R-I-K.'},
+      {speaker:'A', text:'Nice to meet you, Erik. Where are you from?'},
+      {speaker:'B', text:'I\'m from Brazil. And you?'},
+      {speaker:'A', text:'I\'m from Japan. What\'s your job?'},
+      {speaker:'B', text:'I\'m a nurse. What about you?'},
+      {speaker:'A', text:'I\'m a student. What\'s your phone number, Erik?'},
+      {speaker:'B', text:'It\'s zero nine one, two four six.'},
+      {speaker:'A', text:'Thanks! Nice to meet you.'},
   ];
   document.getElementById('playDialogBtn').addEventListener('click', ()=>{
     lcSpeakSequence(dialog.map(d=>({text:d.text, speaker:d.speaker})));
@@ -338,11 +339,11 @@
     e.target.textContent = box.classList.contains('show') ? '🙈 Ẩn transcript' : '📄 Xem transcript';
   });
   lcRenderMCQSet(document.getElementById('listeningQuestions'), [
-    {text:"What is the man's name?", options:['Tom','Tam','Tim','Tony'], answer:0},
-    {text:'Where is Tom from?', options:['Vietnam','Canada','Japan','Brazil'], answer:1},
-    {text:"What is Tom's job?", options:['Teacher','Doctor','Photographer','Engineer'], answer:2},
-    {text:'Where is the woman from?', options:['Canada','Vietnam','Spain','Egypt'], answer:1},
-    {text:"What is the woman's job?", options:['Photographer','Teacher','Writer','Student'], answer:1},
+    {text:'How do you spell the man\'s name?', options:['E-R-I-K', 'E-R-I-C', 'A-R-I-K', 'E-R-E-K'], answer:0},
+    {text:'Where is Erik from?', options:['Brazil', 'Japan', 'Canada', 'Spain'], answer:0},
+    {text:'What is Erik\'s job?', options:['Teacher', 'Nurse', 'Engineer', 'Doctor'], answer:1},
+    {text:'What is the woman\'s job?', options:['Student', 'Teacher', 'Doctor', 'Nurse'], answer:0},
+    {text:'What is Erik\'s phone number?', options:['091, 246', '019, 246', '091, 264', '090, 246'], answer:0},
   ], {sectionKey:'listening', unitId:UNIT_ID, unitNum:UNIT_NUM, total:TOTAL});
 
   /* ---------------- READING ---------------- */
