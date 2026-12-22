@@ -85,7 +85,7 @@
       #lc-profile-chip:hover{border-color:var(--blue-700,#1a5bb0);}
       #lc-profile-overlay{position:fixed;inset:0;background:rgba(10,30,60,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;}
       #lc-profile-modal{background:#fff;border-radius:24px;padding:28px 26px;max-width:340px;width:100%;
-        box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:'Nunito',sans-serif;}
+        max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:'Nunito',sans-serif;}
       #lc-profile-modal h3{margin:0 0 6px;color:var(--blue-900,#0e3a7d);font-family:'Baloo 2',sans-serif;font-size:1.3rem;}
       #lc-profile-modal p{margin:0 0 16px;color:#4a6484;font-size:.88rem;font-weight:600;}
       #lc-profile-modal label{display:block;font-weight:800;font-size:.85rem;color:var(--blue-900,#0e3a7d);margin:12px 0 6px;}
@@ -96,6 +96,11 @@
         padding:12px;border-radius:999px;font-weight:800;font-size:1rem;cursor:pointer;font-family:'Baloo 2',sans-serif;}
       #lc-profile-modal .lc-pm-btn:hover{background:var(--blue-700,#1a5bb0);}
       #lc-profile-modal .lc-pm-err{color:#ef6a6a;font-size:.8rem;font-weight:700;margin-top:8px;display:none;}
+      #lc-profile-modal .lc-pm-guide{list-style:none;margin:0 0 16px;background:#fff3e0;border:2px solid #ffce54;
+        border-radius:14px;padding:12px 14px;}
+      #lc-profile-modal .lc-pm-guide li{font-size:.8rem;font-weight:600;color:#5c4300;line-height:1.5;margin-bottom:8px;}
+      #lc-profile-modal .lc-pm-guide li:last-child{margin-bottom:0;}
+      #lc-profile-modal .lc-pm-guide b{color:#7a5a00;}
     `;
     const style = document.createElement('style');
     style.textContent = css;
@@ -124,7 +129,11 @@
     overlay.innerHTML = `
       <div id="lc-profile-modal">
         <h3>👋 Xin chào!</h3>
-        <p>Nhập họ tên và lớp để lưu lại tiến độ học của bạn cho giáo viên.</p>
+        <p>Trước khi bắt đầu học, hãy nhập đầy đủ, chính xác họ tên và lớp của bạn nhé:</p>
+        <ul class="lc-pm-guide">
+          <li>📋 Thông tin này dùng để <b>tính điểm quá trình học phần Tiếng Anh 1</b>, nên hãy ghi đúng như trong danh sách lớp (không viết tắt).</li>
+          <li>📱 Tiến độ học của bạn (bài đã làm, điểm XP...) được lưu trên <b>chính thiết bị bạn đang dùng</b> — hãy luôn học bằng một điện thoại/máy tính quen thuộc để không bị mất tiến độ đã lưu.</li>
+        </ul>
         <label>Họ và tên</label>
         <input type="text" id="lc-pm-name" placeholder="Nguyễn Văn A" value="${p.name.replace(/"/g,'&quot;')}">
         <label>Lớp</label>
