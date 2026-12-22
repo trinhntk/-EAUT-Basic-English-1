@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng Vàng — Language Cafe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .lb-hero{padding:34px 0 10px;text-align:center;}
+  .lb-hero h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:4px 0;color:var(--blue-900);}
+  .lb-hero p{color:var(--blue-700);font-weight:700;margin:6px 0 0;}
+  .lb-controls{display:flex;gap:12px;align-items:center;justify-content:center;margin:20px 0;flex-wrap:wrap;}
+  .lb-controls select{border:2px solid var(--blue-300);border-radius:999px;padding:8px 18px;font-weight:700;
+    color:var(--blue-900);font-family:'Nunito',sans-serif;background:#fff;}
+  .lb-table-wrap{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);
+    border:2px solid #eaf4ff;overflow:hidden;}
+  table.lb-table{width:100%;border-collapse:collapse;}
+  .lb-table th{background:var(--blue-100);color:var(--blue-900);text-align:left;padding:12px 16px;font-size:.85rem;}
+  .lb-table td{padding:12px 16px;border-top:1px solid #eaf4ff;font-weight:700;color:var(--navy);}
+  .lb-table tr:nth-child(1) td{background:#fff8e0;}
+  .lb-rank{font-weight:800;font-size:1.1rem;}
+  .lb-xp{color:var(--blue-700);font-weight:800;}
+  .lb-progress{font-size:.78rem;color:#4a6484;font-weight:600;}
+  .lb-empty, .lb-error{text-align:center;padding:40px 20px;color:#4a6484;font-weight:700;}
+  .lb-error{color:var(--accent-red);}
+</style>
+</head>
+<body data-unit-id="leaderboard" data-total-sections="0">
+
+<header class="unit-header">
+  <div class="wrap row">
+    <a href="../index.html#units" class="back-link">⬅ Trang chủ</a>
+    <span class="unit-title-chip">🏆 Bảng Vàng</span>
+  </div>
+</header>
+
+<section class="lb-hero">
+  <div class="wrap">
+    <span class="eyebrow">❄️ Ai học chăm nhất lớp?</span>
+    <h1>Bảng Vàng 🏆</h1>
+    <p>Xếp hạng theo điểm XP — cập nhật mỗi khi có bạn hoàn thành bài học.</p>
+  </div>
+</section>
+
+<section class="section-block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="lb-controls">
+      <select id="classFilter"><option value="">Tất cả các lớp</option></select>
+      <button class="btn small" id="refreshBtn" type="button">🔄 Làm mới</button>
+    </div>
+    <div class="lb-table-wrap">
+      <table class="lb-table" id="lbTable" style="display:none;">
+        <thead><tr><th>Hạng</th><th>Họ và tên</th><th>Lớp</th><th>XP</th><th>Tiến độ</th></tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+      <div class="lb-empty" id="lbEmpty">Đang tải bảng xếp hạng...</div>
+    </div>
+  </div>
+</section>
+
+<footer class="unit-footer">
+  <div class="wrap">Language Cafe · Basic English 1</div>
+  <div class="credit">Made with ❄️ for curious learners, accompanied by Ice Bear 🐻‍❄️</div>
+</footer>
+
+<script src="../assets/tracking-config.js"></script>
+<script>
+(function(){
+  const API_URL = window.LC_SHEET_API_URL || '';
+  const tableEl = document.getElementById('lbTable');
+  const bodyEl = document.getElementById('lbBody');
+  const emptyEl = document.getElementById('lbEmpty');
+  const classFilterEl = document.getElementById('classFilter');
+  let allStudents = [];
+
+  function medal(i){
+    return i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : (i+1);
+  }
+
+  function render(students){
+    if (!students.length){
+      tableEl.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.textContent = 'Chưa có bạn nào trong danh sách này.';
+      return;
+    }
+    tableEl.style.display = 'table';
+    emptyEl.style.display = 'none';
+    bodyEl.innerHTML = students.map((s, i) => `
+      <tr>
+        <td class="lb-rank">${medal(i)}</td>
+        <td>${s.name}</td>
+        <td>${s.className}</td>
+        <td class="lb-xp">${s.xp}</td>
+        <td class="lb-progress">${s.progressSummary || ''}</td>
+      </tr>`).join('');
+  }
+
+  function applyFilter(){
+    const cls = classFilterEl.value;
+    const filtered = cls ? allStudents.filter(s => s.className === cls) : allStudents;
+    render(filtered);
+  }
+
+  function populateClassOptions(students){
+    const classes = [...new Set(students.map(s => s.className).filter(Boolean))].sort();
+    classFilterEl.innerHTML = '<option value="">Tất cả các lớp</option>' +
+      classes.map(c => `<option value="${c}">${c}</option>`).join('');
+  }
+
+  function load(){
+    if (!API_URL){
+      tableEl.style.display = 'none';
+      emptyEl.style.display = 'block';
+      emptyEl.className = 'lb-error';
+      emptyEl.textContent = 'Bảng vàng chưa được kết nối. Giáo viên cần cấu hình assets/tracking-config.js trước.';
+      return;
+    }
+    emptyEl.style.display = 'block';
+    emptyEl.className = 'lb-empty';
+    emptyEl.textContent = 'Đang tải bảng xếp hạng...';
+    fetch(API_URL)
+      .then(r => r.json())
+      .then(data => {
+        if (!data.ok) throw new Error(data.error || 'unknown error');
+        allStudents = (data.students || []).sort((a,b)=> b.xp - a.xp);
+        populateClassOptions(allStudents);
+        applyFilter();
+      })
+      .catch(err => {
+        tableEl.style.display = 'none';
+        emptyEl.style.display = 'block';
+        emptyEl.className = 'lb-error';
+        emptyEl.textContent = 'Không tải được dữ liệu. Vui lòng thử lại sau.';
+        console.error('Leaderboard load error:', err);
+      });
+  }
+
+  classFilterEl.addEventListener('change', applyFilter);
+  document.getElementById('refreshBtn').addEventListener('click', load);
+  load();
+})();
+</script>
+<script src="../assets/exercises.js"></script>
+<script src="../assets/companion.js"></script>
+<script src="../assets/tracking.js"></script>
+</body>
+</html>

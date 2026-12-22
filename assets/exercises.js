@@ -93,6 +93,7 @@
     const badge = document.querySelector(`#${key} .done-badge`);
     if (badge){ badge.classList.add('active'); badge.textContent = '✓ Đã hoàn thành'; }
     updateProgressChip();
+    if (window.lcSyncProgress) window.lcSyncProgress('section_done', `Unit ${unitNum} - ${key}`);
     if (done.length >= totalSections) completeUnit(unitId, unitNum, totalSections);
   }
   function updateProgressChip(){
@@ -115,6 +116,7 @@
     if (window.bearSay) window.bearSay('🎉 Tuyệt vời! Bạn đã hoàn thành cả Unit này!', 'happy');
     const finishMsg = document.getElementById('finishMsg');
     if (finishMsg) finishMsg.classList.add('show');
+    if (window.lcSyncProgress) window.lcSyncProgress('unit_complete', `Hoàn thành Unit ${unitNum}`);
   }
   window.lcMarkSectionDone = markSectionDone;
   window.lcUpdateProgressChip = updateProgressChip;

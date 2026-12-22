@@ -194,6 +194,7 @@
   .zone-card.listening{background:linear-gradient(135deg,#2fc3e0,#1a8fc9);}
   .zone-card.speaking{background:linear-gradient(135deg,#ff9a6a,#e8663a);}
   .zone-card.reading{background:linear-gradient(135deg,#4cc98a,#1f9d63);}
+  .zone-card.leaderboard{background:linear-gradient(135deg,#ffce54,#e8a020);}
   .zone-ico{font-size:2.2rem;}
   .zone-title{font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px;}
   .zone-mascot{position:absolute;right:-10px;bottom:-14px;font-size:3.2rem;opacity:.25;}
@@ -269,6 +270,7 @@
         <li><a href="https://elllo.org/levels/A1-English-Lessons/index.html" target="_blank" rel="noopener noreferrer">🎧 Listening</a></li>
         <li><a href="speaking/index.html">🎤 Speaking</a></li>
         <li><a href="https://www.eslfast.com/easyread/" target="_blank" rel="noopener noreferrer">📚 Reading</a></li>
+        <li><a href="leaderboard/index.html">🏆 Bảng Vàng</a></li>
       </ul>
     </nav>
     <div class="nav-right">
@@ -356,6 +358,11 @@
       <a href="https://www.eslfast.com/easyread/" target="_blank" rel="noopener noreferrer" class="zone-card reading">
         <div class="zone-title"><span class="zone-ico">📚</span>Extensive Reading</div>
         <span>Thư viện truyện ngắn theo trình độ trên ESL Fast ↗</span>
+        <span class="zone-mascot">🐻‍❄️</span>
+      </a>
+      <a href="leaderboard/index.html" class="zone-card leaderboard">
+        <div class="zone-title"><span class="zone-ico">🏆</span>Bảng Vàng</div>
+        <span>Xem thứ hạng XP của cả lớp</span>
         <span class="zone-mascot">🐻‍❄️</span>
       </a>
     </div>
@@ -597,5 +604,7 @@ function celebrate(){
   }
 }
 </script>
+<script src="assets/tracking-config.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>
